@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamCar | Especialista Jeep em Florianópolis</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css para sofisticação -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-bg: #0a0a0a;
+            --card-bg: #161616;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 10px; }
+
+        /* Header e Nav */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--text-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--primary-red); }
+
+        .btn-whatsapp {
+            background: var(--primary-red);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=2070') no-repeat center center/cover;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-red);
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .section-title span { color: var(--primary-red); }
+
+        /* Grid de diferenciais */
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+        .feature-card p { color: var(--text-gray); }
+
+        /* Serviços (Estilo Checklist Moderno) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .service-item {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-left: 4px solid var(--primary-red);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .service-item:hover {
+            background: rgba(255,255,255,0.08);
+            padding-left: 30px;
+        }
+
+        /* Testemunhos */
+        .reviews {
+            background: #0f0f0f;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            padding: 100px 20px;
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--dark-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stars { color: #f1c40f; margin-bottom: 10px; }
+
+        /* Footer / Contato */
+        footer {
+            background: #000;
+            padding: 80px 20px 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-info h4 { margin-bottom: 20px; color: var(--primary-red); }
+        .footer-info p { margin-bottom: 10px; color: var(--text-gray); }
+        .footer-info a { color: inherit; text-decoration: none; transition: 0.3s; }
+        .footer-info a:hover { color: var(--primary-red); }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            filter: grayscale(1) invert(1);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* Botão Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover { transform: scale(1.1) rotate(10deg); }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">DREAM<span>CAR</span></a>
+            <a href="https://wa.me/554830255071" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Agendar Revisão
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content animate__animated animate__fadeInUp">
+            <h1>Sua mecânica especializada <span>JEEP & RAM</span></h1>
+            <p>Referência na linha Stellantis em Florianópolis. Tecnologia de ponta e conhecimento técnico avançado para o seu veículo.</p>
+            <a href="https://wa.me/554830255071" class="btn-whatsapp" style="display: inline-flex; padding: 15px 40px; font-size: 1.1rem;">
+                Falar com Especialista
+            </a>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2 class="section-title">Por que somos <span>Diferentes?</span></h2>
+        <div class="grid-features">
+            <div class="feature-card">
+                <i class="fas fa-microchip"></i>
+                <h3>Tecnologia FCA</h3>
+                <p>Utilizamos scanners e ferramentas originais para diagnóstico preciso de módulos e sensores da linha Jeep/Fiat.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-user-check"></i>
+                <h3>Equipe Treinada</h3>
+                <p>Nossa equipe passa por treinamentos constantes baseados na engenharia oficial da montadora.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Transparência</h3>
+                <p>Checklist detalhado e acompanhamento por fotos/vídeos de toda a manutenção do seu veículo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <h2 class="section-title">Nossos <span>Serviços</span></h2>
+        <div class="services-grid">
+            <div class="service-item"><i class="fas fa-check-circle"></i> Revisão Preventiva</div>
+            <div class="service-item"><i class="fas fa-check-circle"></i> Troca de óleo de câmbio automático</div>
+            <div class="service-item"><i class="fas fa-check-circle"></i> Atualização do trocador de calor</div>
+            <div class="service-item"><i class="fas fa-check-circle"></i> Diagnóstico de Suspensão e Freios</div>
+            <div class="service-item"><i class="fas fa-check-circle"></i> Limpeza de bicos e injeção</div>
+            <div class="service-item"><i class="fas fa-check-circle"></i> Reset de parâmetros adaptativos</div>
+        </div>
+    </section>
+
+    <div class="reviews">
+        <section style="padding:0">
+            <h2 class="section-title">Quem confia <span>Aprova</span></h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Identificaram na hora o problema do trocador de calor do meu Compass. Atendimento nota 10!"</p>
+                    <strong style="display:block; margin-top:15px;">Ana Carolina</strong>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Equipe técnica diferenciada para quem tem Jeep. Meu Commander saiu perfeito."</p>
+                    <strong style="display:block; margin-top:15px;">Rodrigo S.</strong>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Preço justo e honestidade. Não empurram serviços desnecessários."</p>
+                    <strong style="display:block; margin-top:15px;">Marcos Oliveira</strong>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h4>Endereço</h4>
+                <p>Rua Santos Saraiva, 1350</p>
+                <p>Estreito, Florianópolis - SC</p>
+                <p>CEP: 88070-101</p>
+            </div>
+            <div class="footer-info">
+                <h4>Contato</h4>
+                <p><a href="tel:+554830255071"><i class="fas fa-phone"></i> (48) 3025-5071</a></p>
+                <p><a href="mailto:centroautomotivodreamcar@gmail.com"><i class="fas fa-envelope"></i> E-mail</a></p>
+                <div style="margin-top:20px; font-size: 1.5rem; display: flex; gap: 15px;">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-info">
+                <h4>Localização</h4>
+                <div class="map-container">
+                    <!-- Placeholder para o Mapa (Embed Real pode ser colocado aqui) -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535.845347250686!2d-48.58880622363!3d-27.59828457624436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x952737604f58c495%3A0xc36761001a1d1396!2sR.%20Santos%20Saraiva%2C%201350%20-%20Estreito%2C%20Florian%C3%B3polis%20-%20SC!5e0!3m2!1spt-BR!2sbr!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 DreamCar Centro Automotivo. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/554830255071" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Animação simples ao rolar a tela
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .service-item, .review-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
